@@ -1,0 +1,13 @@
+{
+  "title": "user",
+  "type": "object",
+  "required": ["id", "name", "email"],
+  "properties": {
+    "id": {"type": "integer", "minimum": 1},
+    "name": {"type": "string", "maxLength": 64},
+    "email": {"type": "string", "format": "email"},
+    "role": {"enum": ["admin", "editor", "owner"]},
+    "tags": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}
