@@ -39,6 +39,8 @@ class Finding:
         return "Finding(%r, %r, %r)" % (self.path, self.severity, self.message)
 
     def __eq__(self, other):
+        if other is self:
+            return True
         if not isinstance(other, Finding):
             return NotImplemented
         return (self.path, self.severity, self.message) == (other.path, other.severity, other.message)
