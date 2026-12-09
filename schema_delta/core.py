@@ -166,7 +166,13 @@ def _diff(old, new, path, out):
         elif old_value is None:
             out.append(Finding(key_path, BREAKING, "%s constraint added as %s" % (key, new_value)))
         else:
-            tighter = new_value > old_value if direction == "up" else new_value < old_value
+            # Bounds that are not both numbers cannot be ordered, so report
+            # the change without guessing whether it is stricter.
+            try:
+                tighter = new_value > old_value if direction == "up" else new_value < old_value
+            except TypeError:
+                out.append(Finding(key_path, NEUTRAL, "%s changed between incomparable values %s and %s" % (key, _canon(old_value), _canon(new_value))))
+                continue
             out.append(Finding(key_path, BREAKING if tighter else COMPATIBLE, "%s moved from %s to %s" % (key, old_value, new_value)))
 
     for key in STRICT_ON_CHANGE:
